@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Mana.fx — Coming Soon</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111827; /* biru gelap / hitam gelap */
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      position: relative;
+    }
+
+    /* Background animasi bulatan abstrak */
+    canvas#bgCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+      background: rgba(0,0,0,0.7);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+      animation: fadeInScale 1s ease;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #f05454; /* merah gelap */
+      transition: transform 0.3s ease;
+    }
+    h1:hover {
+      transform: scale(1.05);
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin: 10px 0 30px;
+      color: #cbd5e1;
+    }
+
+    a.button-link {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      color: #fff;
+      text-decoration: none;
+      background: #2563eb; /* biru terang */
+      border-radius: 8px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    a.button-link:hover {
+      background: #1e40af;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="container">
+    <h1>Coming Soon</h1>
+    <p>Toko produk online</p>
+    <p>Tiktok: <a href="https://tiktok.com/@mana.fx" target="_blank" class="button-link">(李湘)Mana \\ Typo</a></p>
+    <p>Linktree: <a href="https://linktr.ee/Mana.fx" target="_blank" class="button-link">linktr.ee/Mana.fx</a></p>
+  </div>
+
+  <script>
+    // Background animasi bulatan abstrak
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let circles = [];
+    const circleCount = 70;
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    for (let i = 0; i < circleCount; i++) {
+      circles.push({
+        x: random(0, canvas.width),
+        y: random(0, canvas.height),
+        r: random(2, 6),
+        dx: random(-0.5, 0.5),
+        dy: random(-0.5, 0.5),
+        alpha: random(0.3, 0.8)
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      circles.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(240,84,84, ${c.alpha})`; // merah gelap dengan transparansi
+        ctx.fill();
+
+        // bergerak
+        c.x += c.dx;
+        c.y += c.dy;
+
+        // jika keluar area, balikan
+        if (c.x < -10 || c.x > canvas.width + 10) c.x = random(0, canvas.width);
+        if (c.y < -10 || c.y > canvas.height + 10) c.y = random(0, canvas.height);
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
